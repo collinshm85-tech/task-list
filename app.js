@@ -1,8 +1,16 @@
 import express from "express";
+import usersRouter from "#api/users";
+import tasksRouter from "#api/tasks";
+
 const app = express();
 export default app;
 
+app.use("/users", usersRouter);
+app.use("/tasks", tasksRouter);
+
 app.use((err, req, res, next) => {
+  if (err.status === 400) return res.status(400).send(err.message);
+
   switch (err.code) {
     // Invalid type
     case "22P02":
